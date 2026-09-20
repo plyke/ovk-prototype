@@ -9,30 +9,30 @@
 <body>
 <style>
   :root{
-    --bg:#E9ECE6; --surface:#FBFCF9; --surface-2:#F1F3ED;
-    --ink:#171B17; --muted:#5B6259; --line:#D6DACF;
-    --accent:#0E6E6B; --accent-ink:#FFFFFF;
-    --risk-high:#B23B33; --risk-high-bg:rgba(178,59,51,0.12);
-    --risk-mid:#B8801F; --risk-mid-bg:rgba(184,128,31,0.14);
-    --risk-low:#3F7A57; --risk-low-bg:rgba(63,122,87,0.14);
-    --split-bg:rgba(14,110,107,0.12);
-    --neutral-chip:#7C8577;
-    --shadow:0 1px 2px rgba(20,24,20,0.06), 0 4px 16px rgba(20,24,20,0.06);
+    --bg:#E3E7EA; --surface:#FFFFFF; --surface-2:#EDEFF1;
+    --ink:#14181D; --muted:#7D8891; --line:#D3D8DD;
+    --accent:#1B4B8F; --accent-ink:#FFFFFF;
+    --risk-high:#A8321F; --risk-high-bg:rgba(168,50,31,0.12);
+    --risk-mid:#5B6672; --risk-mid-bg:rgba(91,102,114,0.14);
+    --risk-low:#2C6B57; --risk-low-bg:rgba(44,107,87,0.14);
+    --split-bg:rgba(27,75,143,0.12);
+    --neutral-chip:#7D8891;
+    --shadow:0 1px 2px rgba(20,24,29,0.06), 0 4px 16px rgba(20,24,29,0.06);
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#14171A; --surface:#1B1F20; --surface-2:#23272A; --ink:#E7EAE3; --muted:#9AA39A; --line:#2B302C;
-      --accent:#52D1C9; --accent-ink:#0B1414; --risk-high:#E36A61; --risk-high-bg:rgba(227,106,97,0.16);
-      --risk-mid:#E0A94A; --risk-mid-bg:rgba(224,169,74,0.16); --risk-low:#6FBF8E; --risk-low-bg:rgba(111,191,142,0.16);
-      --split-bg:rgba(82,209,201,0.14); --neutral-chip:#8A9389; --shadow:0 1px 2px rgba(0,0,0,0.4), 0 4px 18px rgba(0,0,0,0.35); }
+    :root{ --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B; --ink:#E7EAEE; --muted:#98A2AC; --line:#2B3138;
+      --accent:#5B8FD9; --accent-ink:#0B1420; --risk-high:#E3776A; --risk-high-bg:rgba(227,119,106,0.16);
+      --risk-mid:#9AA6B2; --risk-mid-bg:rgba(154,166,178,0.16); --risk-low:#6FBF9E; --risk-low-bg:rgba(111,191,158,0.16);
+      --split-bg:rgba(91,143,217,0.14); --neutral-chip:#8B97A3; --shadow:0 1px 2px rgba(0,0,0,0.4), 0 4px 18px rgba(0,0,0,0.35); }
   }
-  :root[data-theme="dark"]{ --bg:#14171A; --surface:#1B1F20; --surface-2:#23272A; --ink:#E7EAE3; --muted:#9AA39A; --line:#2B302C;
-    --accent:#52D1C9; --accent-ink:#0B1414; --risk-high:#E36A61; --risk-high-bg:rgba(227,106,97,0.16);
-    --risk-mid:#E0A94A; --risk-mid-bg:rgba(224,169,74,0.16); --risk-low:#6FBF8E; --risk-low-bg:rgba(111,191,142,0.16);
-    --split-bg:rgba(82,209,201,0.14); --neutral-chip:#8A9389; --shadow:0 1px 2px rgba(0,0,0,0.4), 0 4px 18px rgba(0,0,0,0.35); }
-  :root[data-theme="light"]{ --bg:#E9ECE6; --surface:#FBFCF9; --surface-2:#F1F3ED; --ink:#171B17; --muted:#5B6259; --line:#D6DACF;
-    --accent:#0E6E6B; --accent-ink:#FFFFFF; --risk-high:#B23B33; --risk-high-bg:rgba(178,59,51,0.12);
-    --risk-mid:#B8801F; --risk-mid-bg:rgba(184,128,31,0.14); --risk-low:#3F7A57; --risk-low-bg:rgba(63,122,87,0.14);
-    --split-bg:rgba(14,110,107,0.12); --neutral-chip:#7C8577; --shadow:0 1px 2px rgba(20,24,20,0.06), 0 4px 16px rgba(20,24,20,0.06); }
+  :root[data-theme="dark"]{ --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B; --ink:#E7EAEE; --muted:#98A2AC; --line:#2B3138;
+    --accent:#5B8FD9; --accent-ink:#0B1420; --risk-high:#E3776A; --risk-high-bg:rgba(227,119,106,0.16);
+    --risk-mid:#9AA6B2; --risk-mid-bg:rgba(154,166,178,0.16); --risk-low:#6FBF9E; --risk-low-bg:rgba(111,191,158,0.16);
+    --split-bg:rgba(91,143,217,0.14); --neutral-chip:#8B97A3; --shadow:0 1px 2px rgba(0,0,0,0.4), 0 4px 18px rgba(0,0,0,0.35); }
+  :root[data-theme="light"]{ --bg:#E3E7EA; --surface:#FFFFFF; --surface-2:#EDEFF1; --ink:#14181D; --muted:#7D8891; --line:#D3D8DD;
+    --accent:#1B4B8F; --accent-ink:#FFFFFF; --risk-high:#A8321F; --risk-high-bg:rgba(168,50,31,0.12);
+    --risk-mid:#5B6672; --risk-mid-bg:rgba(91,102,114,0.14); --risk-low:#2C6B57; --risk-low-bg:rgba(44,107,87,0.14);
+    --split-bg:rgba(27,75,143,0.12); --neutral-chip:#7D8891; --shadow:0 1px 2px rgba(20,24,29,0.06), 0 4px 16px rgba(20,24,29,0.06); }
 
   *{box-sizing:border-box;}
   .cs-app{
@@ -46,8 +46,8 @@
   .cs-shell{ max-width:1040px; margin:0 auto; padding:28px 24px 64px; }
 
   .cs-topbar{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
-  .cs-brand-name{ display:inline-block; font-family:var(--font-body); font-weight:800; font-size:16px; letter-spacing:0.07em;
-    background:var(--accent); color:var(--accent-ink); padding:7px 13px; border-radius:8px; }
+  .cs-brand-name{ display:inline-block; font-family:var(--font-body); font-weight:800; font-size:17px; letter-spacing:0.01em;
+    color:var(--ink); }
   .cs-brand-sub{ color:var(--muted); font-size:13px; margin-top:8px; max-width:44ch; }
   .cs-topbar-right{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .cs-mockbadge{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
