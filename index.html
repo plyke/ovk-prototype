@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVK — Red-Team PR Panel (Prototype)</title>
-<meta name="description" content="Bilingual (EN/ET) UX prototype of a red-team panel for public and consumer communications — illustrative data only.">
+<title>Before You Send — Pre-publication Risk Check (Prototype)</title>
+<meta name="description" content="Bilingual (EN/ET) prototype: see how people would react before you publish. Illustrative data only.">
 </head>
 <body>
 <style>
@@ -116,6 +116,11 @@
   .cs-procrow.is-done .cs-procstatus{ color:var(--accent); }
   .cs-procrow.is-thinking .cs-procstatus{ color:var(--risk-mid); }
   .cs-procrow.is-flagged .cs-procstatus{ color:var(--risk-high); font-weight:700; }
+
+  .cs-concernlist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .cs-concernlist li{ font-size:13.5px; line-height:1.5; padding-left:18px; position:relative; }
+  .cs-concernlist li::before{ content:"•"; position:absolute; left:2px; color:var(--risk-high); font-weight:700; }
+  .cs-concern-empty{ font-size:13px; color:var(--muted); font-style:italic; }
 
   .cs-headline{ display:flex; gap:28px; align-items:center; padding:26px 28px; flex-wrap:wrap; }
   .cs-scoreblock{ display:flex; align-items:baseline; gap:4px; font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
@@ -232,7 +237,7 @@
 
   <header class="cs-topbar">
     <div>
-      <div class="cs-brand-name">OVK</div>
+      <div class="cs-brand-name">Before You Send</div>
       <div class="cs-brand-sub" id="brand-sub"></div>
     </div>
     <div class="cs-topbar-right">
@@ -322,6 +327,13 @@
             <div class="cs-summary" id="headline-summary"></div>
           </div>
           <button class="cs-btn-ghost" id="reset-btn" style="margin-left:auto;"></button>
+        </div>
+
+        <div class="cs-card">
+          <div style="padding:20px 26px 22px;">
+            <span class="cs-eyebrow" id="concerns-eyebrow"></span>
+            <div id="concerns-mount" style="margin-top:12px;"></div>
+          </div>
         </div>
 
         <div class="cs-noticebar cs-inline-notice" id="live-banner" style="display:none;">
@@ -418,8 +430,8 @@
   // i18n string table (UI chrome)
   // =====================================================================
   var STRINGS = {
-    brandSub: { en:"Red-team panel for public communications — pre-publication stress test, Estonia pilot.", et:"Punase meeskonna paneel avalike sõnumite testimiseks — stressitest enne avaldamist, Eesti pilootprojekt." },
-    mockbadge: { en:"Static mockup · illustrative data only", et:"Staatiline visand · näidisandmed" },
+    brandSub: { en:"See how people would react — before you publish it.", et:"Vaata, kuidas inimesed reageeriksid — enne avaldamist." },
+    mockbadge: { en:"Prototype · example data only", et:"Prototüüp · näidisandmed" },
     tabPanel: { en:"Risk Panel", et:"Riskipaneel" },
     tabCalibration: { en:"Calibration Loop", et:"Kalibreerimistsükkel" },
     labelScenario: { en:"Scenario", et:"Stsenaarium" },
@@ -447,6 +459,8 @@
     liveBannerBold: { en:"Live estimate, static mockup.", et:"Reaalajahinnang, staatiline visand." },
     liveBannerRest: { en:"Flags and score below are recalculated from keyword triggers found in your edited text — a stand-in for the real LLM pass. Persona reaction paragraphs stay pinned to whichever authored example (Original / Revised) is currently closest; they don't regenerate per edit in this mockup.",
       et:"Allpool olevad märgistused ja skoor arvutatakse ümber vastavalt sinu muudetud tekstis leiduvatele märksõnadele — see asendab päris keelemudeli analüüsi. Isikupärastuste reaktsioonitekstid jäävad kinni sellele valmis kirjutatud näitele (Algne / Muudetud), mis on hetkel lähim; need ei genereeru selles visandis iga muudatuse järel uuesti." },
+    concernsEyebrow: { en:"What people would push back on", et:"Mille üle inimesed pahandaksid" },
+    concernsEmpty: { en:"No specific pushback points found yet.", et:"Konkreetseid pahanduspunkte veel ei leitud." },
     annotatedEyebrow: { en:"Annotated draft", et:"Märgistatud mustand" },
     annotatedSub: { en:"Hover or focus a highlighted line to see which personas flagged it, and why.", et:"Liigu hiirega esiletõstetud reale, et näha, kes selle märgistas ja miks." },
     chartEyebrow: { en:"Risk / favorability by persona", et:"Risk / poolehoid isikupärastuse kaupa" },
@@ -460,7 +474,7 @@
     personaEyebrow: { en:"Persona reactions", et:"Isikupärastuste reaktsioonid" },
     personaSub: { en:"Four picked for maximum divergence — including how a hostile-aligned outlet would likely try to reframe this.", et:"Neli valitud maksimaalse lahkarvamuse järgi — sh see, kuidas vaenulikult meelestatud väljaanne seda tõenäoliselt ümber sõnastaks." },
     showAllPersonas: { en:"Show all 8 persona reactions", et:"Näita kõigi 8 isikupärastuse reaktsioone" },
-    adversarialSim: { en:"Adversarial simulation", et:"Vaenulik simulatsioon" },
+    adversarialSim: { en:"Worst-case reaction", et:"Halvim juhtum" },
     outputWithheld: { en:"Output withheld", et:"Väljund varjatud" },
     calibNoticeBold: { en:"Illustrative — simulated example cycles.", et:"Illustratiivne — simuleeritud näidistsüklid." },
     calibNoticeRest: { en:"No real institutional outcome data exists yet for this product. These points show the intended shape of the calibration loop, not measured accuracy.", et:"Selle toote jaoks ei ole veel päris institutsionaalseid tulemusandmeid. Need punktid näitavad kalibreerimistsükli kavandatud kuju, mitte mõõdetud täpsust." },
@@ -472,8 +486,8 @@
     calibColPredicted: { en:"Predicted", et:"Ennustatud" },
     calibColActual: { en:"Actual", et:"Tegelik" },
     calibColDelta: { en:"Delta", et:"Erinevus" },
-    scoreMethodCanned: { en:"unweighted mean of 8 persona risk scores — placeholder method, see handoff notes", et:"8 isikupärastuse riskiskoori kaalumata keskmine — ajutine meetod, vt tehniline lisa" },
-    scoreMethodLive: { en:"live keyword-trigger estimate — stand-in for the real LLM pass, see handoff notes", et:"reaalaja märksõnapõhine hinnang — asendab päris keelemudeli analüüsi, vt tehniline lisa" },
+    scoreMethodCanned: { en:"based on how 8 likely reader types reacted", et:"põhineb 8 lugejatüübi reaktsioonidel" },
+    scoreMethodLive: { en:"estimate based on flagged phrases in your draft", et:"hinnang põhineb tekstis leitud märksõnadel" },
     accountSignIn: { en:"Sign in", et:"Logi sisse" },
     accountCreateHeading: { en:"Create prototype account", et:"Loo prototüübi konto" },
     accountNameLabel: { en:"Display name", et:"Kuvatav nimi" },
@@ -501,7 +515,7 @@
     { id:"tabloid", name:{en:"Tabloid outlet", et:"Kollane meedia"}, short:{en:"Tabloid", et:"Kollane meedia"}, desc:{en:"Headline-seeking, decontextualizing", et:"Otsib pealkirju, võtab konteksti eemaldades"} },
     { id:"advocacy", name:{en:"Advocacy / watchdog voice", et:"Huvikaitse / valvekoera hääl"}, short:{en:"Advocacy", et:"Huvikaitse"}, desc:{en:"Minority-rights angle", et:"Vähemuste õiguste vaatenurk"} },
     { id:"rus-old", name:{en:"Russian-speaking, older (Narva/Ida-Viru)", et:"Venekeelne, vanem (Narva/Ida-Virumaa)"}, short:{en:"Russian (Narva)", et:"Venelane (Narva)"}, desc:{en:"55+, Russian-dominant, lower trust, high sensitivity to language framing", et:"55+, valdavalt venekeelne, madalam usaldus, tundlik keelepoliitilise sõnastuse suhtes"} },
-    { id:"hostile", name:{en:"Hostile-amplification voice", et:"Vaenulik võimendushääl"}, short:{en:"Hostile-amp.", et:"Vaenulik"}, desc:{en:"Models likely hostile-state reframing — defensive use only", et:"Modelleerib tõenäolist vaenuliku riigi ümbersõnastust — ainult kaitseotstarbeline kasutus"}, locked:true }
+    { id:"hostile", name:{en:"Hostile-amplification voice", et:"Vaenulik võimendushääl"}, short:{en:"Hostile-amp.", et:"Vaenulik"}, desc:{en:"How a bad-faith outlet or campaign would spin this", et:"Kuidas pahatahtlik väljaanne või kampaania seda ära kasutaks"}, locked:true }
   ];
   function baseOf(id){ return PERSONA_META_BASE.filter(function(p){ return p.id===id; })[0]; }
   function metaFor(scenarioKey, id){
@@ -872,6 +886,32 @@
   function byIdMap(personas){ var m={}; personas.forEach(function(p){ m[p.id]=p.value; }); return m; }
 
   // =====================================================================
+  // Concerns raised — plain-language pushback points, not a demographic breakdown
+  // =====================================================================
+  var CONCERN_SEV_ORDER = { high:0, mid:1, "mid-low":2, split:1 };
+  function renderConcerns(items){
+    var seen = {};
+    var list = items.filter(function(it){
+      if(it.sev === "good") return false;
+      var r = it.reason[currentLang];
+      if(seen[r]) return false;
+      seen[r] = true;
+      return true;
+    });
+    list.sort(function(a,b){
+      var oa = CONCERN_SEV_ORDER[a.sev]!==undefined ? CONCERN_SEV_ORDER[a.sev] : 1;
+      var ob = CONCERN_SEV_ORDER[b.sev]!==undefined ? CONCERN_SEV_ORDER[b.sev] : 1;
+      return oa - ob;
+    });
+    list = list.slice(0, 4);
+    var mount = document.getElementById("concerns-mount");
+    if(list.length===0){ mount.innerHTML = '<div class="cs-concern-empty">'+t("concernsEmpty")+'</div>'; return; }
+    mount.innerHTML = '<ul class="cs-concernlist">' + list.map(function(it){
+      return "<li>"+escapeHtml(it.reason[currentLang])+"</li>";
+    }).join("") + "</ul>";
+  }
+
+  // =====================================================================
   // Main render: canned case OR live keyword estimate
   // =====================================================================
   var lastRender = { scenario:"education", mode:"original", text:null };
@@ -919,6 +959,7 @@
     document.getElementById("headline-summary").textContent = summary;
 
     var foundItems = highlightAndRender(scenarioKey, document.getElementById("draft-annotated"), draftText, itemsForHighlight);
+    renderConcerns(foundItems);
     renderChart(personas);
     renderCards(scenarioKey, personas);
 
@@ -1107,6 +1148,7 @@
     setText("proc-eyebrow","procEyebrow"); setText("proc-heading","procHeading");
     setText("reset-btn","resetBtn");
     setText("live-banner-bold","liveBannerBold"); setText("live-banner-rest","liveBannerRest");
+    setText("concerns-eyebrow","concernsEyebrow");
     setText("annotated-eyebrow","annotatedEyebrow"); setText("annotated-sub","annotatedSub");
     setText("chart-eyebrow","chartEyebrow"); setText("chart-sub","chartSub");
     setText("legend-favorable","legendFavorable"); setText("legend-moderate","legendModerate");

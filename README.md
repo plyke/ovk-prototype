@@ -1,6 +1,6 @@
-# OVK — Red-Team PR Panel (Prototype)
+# Before You Send (Prototype)
 
-A static, bilingual (EN/ET) UX prototype of a red-team panel that stress-tests draft public communications against how different audience segments, journalists, and hostile actors would likely react before publication.
+A static, bilingual (EN/ET) UX prototype that stress-tests draft public communications against how different audience segments, journalists, and hostile actors would likely react before publication.
 
 **This is a sales/investor demo prototype, not the production system.** All draft content, persona reactions, and calibration data are fictional/illustrative — no real client or prospect content is used anywhere in this repo.
 
